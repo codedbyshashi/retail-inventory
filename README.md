@@ -239,4 +239,4 @@ The project combines analytics and presentation readiness:
 - `inventory_analysis.py` supports structured reporting and export
 - `app.py` provides a clean dashboard for interactive demonstration
 
-For a full technical explanation, see `PROJECT_DETAILS.txt`.
+For a full technical explanation, check this file `PROJECT_DETAILS.txt`.
