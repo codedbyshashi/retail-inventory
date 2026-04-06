@@ -4,6 +4,7 @@ Retail Inventory Management Analysis is a Data Science project built with Python
 
 ## Project Highlights
 
+
 - Large realistic datasets with 1000+ rows
 - Data cleaning and preprocessing
 - Merging of sales and inventory data using `Product_ID`
