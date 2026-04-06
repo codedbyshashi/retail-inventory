@@ -1,0 +1,119 @@
+Retail Inventory Management Analysis
+==================================================
+
+Project Scope
+-------------
+This analysis evaluates multi-month sales and inventory performance using synthetic enterprise-scale retail datasets.
+The workflow includes data generation, preprocessing, EDA, KPI measurement, demand forecasting, visualization, and business recommendations.
+
+Summary Statistics
+------------------
+  Dataset        Column    Mean  Median  Mode  Std_Dev  Min     Max
+    sales    Units_Sold   11.97     9.0   3.0     9.53  0.0    51.0
+    sales       Revenue 4000.35  1280.0   0.0  7289.03  0.0 44100.0
+inventory   Stock_Level   65.01    59.0  59.0    28.95  9.0   147.0
+inventory Reorder_Point   48.59    36.0  24.0    32.42 10.0   126.0
+
+KPI Metrics
+-----------
+                         KPI       Value                                  Interpretation
+    Inventory Turnover Ratio       30.57       Average units sold per unit of stock held
+           Stockout Rate (%)        0.00     Share of products at or below reorder point
+    Overstock Percentage (%)       22.22         Share of products carrying excess stock
+High Stockout Risk Share (%)       77.78 Products with near-term stockout risk above 80%
+               Total Revenue 13105142.80        Aggregate revenue from the sales dataset
+            Total Units Sold    39212.00        Aggregate units sold across all products
+
+Top-Selling Products
+--------------------
+Product_ID  Stock_Level  Reorder_Point Warehouse_Location  Inventory_Records  Total_Units_Sold  Total_Revenue  Avg_Daily_Units_Sold  Peak_Daily_Units_Sold  Sales_Transactions  MA_7_Demand_Forecast  MA_30_Demand_Forecast First_Sale_Date Last_Sale_Date  Inventory_Gap  Needs_Restocking  Overstocked  Estimated_Days_of_Stock  Stockout_Risk_Percentage  Revenue_Contribution_Percentage  Inventory_Turnover_Ratio
+      P017          125            121          North_Hub                 59              5924      147461.75             32.549451                     51                 182             39.714286              36.666667      2025-10-01     2026-03-31              4             False        False                     3.84                    222.40                             1.13                     47.39
+      P002          112            104        South_Depot                 59              5034     4534479.00             27.659341                     49                 182             36.428571              30.000000      2025-10-01     2026-03-31              8             False        False                     4.05                    227.68                            34.60                     44.95
+      P003          102             88        East_Center                 60              4215      494453.20             23.159341                     41                 182             30.857143              25.433333      2025-10-01     2026-03-31             14             False        False                     4.40                    211.76                             3.77                     41.32
+      P001           90             87        East_Center                 59              3425     3935264.00             18.818681                     34                 182             25.142857              21.066667      2025-10-01     2026-03-31              3             False        False                     4.78                    195.56                            30.03                     38.06
+      P011           72             66        East_Center                 60              2857      501225.00             15.697802                     29                 182             20.857143              18.633333      2025-10-01     2026-03-31              6             False        False                     4.59                    202.78                             3.82                     39.68
+
+Slow-Moving Products
+--------------------
+Product_ID  Stock_Level  Reorder_Point Warehouse_Location  Inventory_Records  Total_Units_Sold  Total_Revenue  Avg_Daily_Units_Sold  Peak_Daily_Units_Sold  Sales_Transactions  MA_7_Demand_Forecast  MA_30_Demand_Forecast First_Sale_Date Last_Sale_Date  Inventory_Gap  Needs_Restocking  Overstocked  Estimated_Days_of_Stock  Stockout_Risk_Percentage  Revenue_Contribution_Percentage  Inventory_Turnover_Ratio
+      P015           60             13        East_Center                 60               346       179480.0              1.901099                      9                 182              1.428571               1.600000      2025-10-01     2026-03-31             47             False         True                    31.56                     16.67                             1.37                      5.77
+      P014           32             16        South_Depot                 61               536       166518.4              2.945055                      9                 182              2.714286               3.166667      2025-10-01     2026-03-31             16             False         True                    10.87                     59.38                             1.27                     16.75
+      P013           65             19          North_Hub                 60               657       473347.5              3.609890                     10                 182              2.857143               3.066667      2025-10-01     2026-03-31             46             False         True                    18.01                     30.77                             3.61                     10.11
+      P007           37             22        East_Center                 61               862       184274.4              4.736264                     13                 182              4.428571               4.566667      2025-10-01     2026-03-31             15             False        False                     7.81                     83.78                             1.41                     23.30
+      P016           39             21        East_Center                 59               994       393765.6              5.461538                     14                 182              5.285714               5.166667      2025-10-01     2026-03-31             18             False         True                     7.14                     94.87                             3.00                     25.49
+
+Dead Stock Candidates
+---------------------
+Product_ID  Stock_Level  Reorder_Point Warehouse_Location  Inventory_Records  Total_Units_Sold  Total_Revenue  Avg_Daily_Units_Sold  Peak_Daily_Units_Sold  Sales_Transactions  MA_7_Demand_Forecast  MA_30_Demand_Forecast First_Sale_Date Last_Sale_Date  Inventory_Gap  Needs_Restocking  Overstocked  Estimated_Days_of_Stock  Stockout_Risk_Percentage  Revenue_Contribution_Percentage  Inventory_Turnover_Ratio
+      P013           65             19          North_Hub                 60               657       473347.5              3.609890                     10                 182              2.857143               3.066667      2025-10-01     2026-03-31             46             False         True                    18.01                     30.77                             3.61                     10.11
+      P015           60             13        East_Center                 60               346       179480.0              1.901099                      9                 182              1.428571               1.600000      2025-10-01     2026-03-31             47             False         True                    31.56                     16.67                             1.37                      5.77
+      P016           39             21        East_Center                 59               994       393765.6              5.461538                     14                 182              5.285714               5.166667      2025-10-01     2026-03-31             18             False         True                     7.14                     94.87                             3.00                     25.49
+      P014           32             16        South_Depot                 61               536       166518.4              2.945055                      9                 182              2.714286               3.166667      2025-10-01     2026-03-31             16             False         True                    10.87                     59.38                             1.27                     16.75
+
+Urgent Restocking
+-----------------
+Product_ID  Stock_Level  Reorder_Point Warehouse_Location  Inventory_Records  Total_Units_Sold  Total_Revenue  Avg_Daily_Units_Sold  Peak_Daily_Units_Sold  Sales_Transactions  MA_7_Demand_Forecast  MA_30_Demand_Forecast First_Sale_Date Last_Sale_Date  Inventory_Gap  Needs_Restocking  Overstocked  Estimated_Days_of_Stock  Stockout_Risk_Percentage  Revenue_Contribution_Percentage  Inventory_Turnover_Ratio
+      P002          112            104        South_Depot                 59              5034     4534479.00             27.659341                     49                 182             36.428571              30.000000      2025-10-01     2026-03-31              8             False        False                     4.05                    227.68                            34.60                     44.95
+      P017          125            121          North_Hub                 59              5924      147461.75             32.549451                     51                 182             39.714286              36.666667      2025-10-01     2026-03-31              4             False        False                     3.84                    222.40                             1.13                     47.39
+      P003          102             88        East_Center                 60              4215      494453.20             23.159341                     41                 182             30.857143              25.433333      2025-10-01     2026-03-31             14             False        False                     4.40                    211.76                             3.77                     41.32
+      P011           72             66        East_Center                 60              2857      501225.00             15.697802                     29                 182             20.857143              18.633333      2025-10-01     2026-03-31              6             False        False                     4.59                    202.78                             3.82                     39.68
+      P001           90             87        East_Center                 59              3425     3935264.00             18.818681                     34                 182             25.142857              21.066667      2025-10-01     2026-03-31              3             False        False                     4.78                    195.56                            30.03                     38.06
+      P006           61             57        South_Depot                 60              2111      529370.20             11.598901                     26                 182             16.142857              13.166667      2025-10-01     2026-03-31              4             False        False                     5.26                    185.25                             4.04                     34.61
+      P018           75             63        South_Depot                 61              2827      180889.15             15.532967                     30                 182             19.142857              18.133333      2025-10-01     2026-03-31             12             False        False                     4.83                    178.67                             1.38                     37.69
+      P004           56             43     West_Warehouse                 60              2149      168847.20             11.807692                     24                 182             11.857143              10.566667      2025-10-01     2026-03-31             13             False        False                     4.74                    148.21                             1.29                     38.38
+      P005           56             39        East_Center                 60              1961       88726.20             10.774725                     23                 182             11.714286              10.633333      2025-10-01     2026-03-31             17             False        False                     5.20                    146.43                             0.68                     35.02
+      P010           47             28        East_Center                 60              1319      124031.15              7.247253                     17                 182              9.000000               7.200000      2025-10-01     2026-03-31             19             False        False                     6.49                    134.04                             0.95                     28.06
+
+Overstocked Products
+--------------------
+Product_ID  Stock_Level  Reorder_Point Warehouse_Location  Inventory_Records  Total_Units_Sold  Total_Revenue  Avg_Daily_Units_Sold  Peak_Daily_Units_Sold  Sales_Transactions  MA_7_Demand_Forecast  MA_30_Demand_Forecast First_Sale_Date Last_Sale_Date  Inventory_Gap  Needs_Restocking  Overstocked  Estimated_Days_of_Stock  Stockout_Risk_Percentage  Revenue_Contribution_Percentage  Inventory_Turnover_Ratio
+      P013           65             19          North_Hub                 60               657       473347.5              3.609890                     10                 182              2.857143               3.066667      2025-10-01     2026-03-31             46             False         True                    18.01                     30.77                             3.61                     10.11
+      P015           60             13        East_Center                 60               346       179480.0              1.901099                      9                 182              1.428571               1.600000      2025-10-01     2026-03-31             47             False         True                    31.56                     16.67                             1.37                      5.77
+      P016           39             21        East_Center                 59               994       393765.6              5.461538                     14                 182              5.285714               5.166667      2025-10-01     2026-03-31             18             False         True                     7.14                     94.87                             3.00                     25.49
+      P014           32             16        South_Depot                 61               536       166518.4              2.945055                      9                 182              2.714286               3.166667      2025-10-01     2026-03-31             16             False         True                    10.87                     59.38                             1.27                     16.75
+
+Top Revenue Contributors
+------------------------
+Product_ID  Stock_Level  Reorder_Point Warehouse_Location  Inventory_Records  Total_Units_Sold  Total_Revenue  Avg_Daily_Units_Sold  Peak_Daily_Units_Sold  Sales_Transactions  MA_7_Demand_Forecast  MA_30_Demand_Forecast First_Sale_Date Last_Sale_Date  Inventory_Gap  Needs_Restocking  Overstocked  Estimated_Days_of_Stock  Stockout_Risk_Percentage  Revenue_Contribution_Percentage  Inventory_Turnover_Ratio
+      P002          112            104        South_Depot                 59              5034      4534479.0             27.659341                     49                 182             36.428571              30.000000      2025-10-01     2026-03-31              8             False        False                     4.05                    227.68                            34.60                     44.95
+      P001           90             87        East_Center                 59              3425      3935264.0             18.818681                     34                 182             25.142857              21.066667      2025-10-01     2026-03-31              3             False        False                     4.78                    195.56                            30.03                     38.06
+      P009           50             34          North_Hub                 60              1566       754445.0              8.604396                     19                 182              9.571429               9.000000      2025-10-01     2026-03-31             16             False        False                     5.81                    134.00                             5.76                     31.32
+      P006           61             57        South_Depot                 60              2111       529370.2             11.598901                     26                 182             16.142857              13.166667      2025-10-01     2026-03-31              4             False        False                     5.26                    185.25                             4.04                     34.61
+      P011           72             66        East_Center                 60              2857       501225.0             15.697802                     29                 182             20.857143              18.633333      2025-10-01     2026-03-31              6             False        False                     4.59                    202.78                             3.82                     39.68
+      P003          102             88        East_Center                 60              4215       494453.2             23.159341                     41                 182             30.857143              25.433333      2025-10-01     2026-03-31             14             False        False                     4.40                    211.76                             3.77                     41.32
+      P013           65             19          North_Hub                 60               657       473347.5              3.609890                     10                 182              2.857143               3.066667      2025-10-01     2026-03-31             46             False         True                    18.01                     30.77                             3.61                     10.11
+      P016           39             21        East_Center                 59               994       393765.6              5.461538                     14                 182              5.285714               5.166667      2025-10-01     2026-03-31             18             False         True                     7.14                     94.87                             3.00                     25.49
+      P008           50             31     West_Warehouse                 59              1428       207893.0              7.846154                     17                 182              9.000000               7.800000      2025-10-01     2026-03-31             19             False        False                     6.37                    126.00                             1.59                     28.56
+      P007           37             22        East_Center                 61               862       184274.4              4.736264                     13                 182              4.428571               4.566667      2025-10-01     2026-03-31             15             False        False                     7.81                     83.78                             1.41                     23.30
+
+Demand Forecast Snapshot
+------------------------
+Product_ID       Date  Units_Sold  MA_7_Demand_Forecast  MA_30_Demand_Forecast  Forecasted_Next_Day_Demand
+      P017 2026-03-31          27             39.714286              36.666667                       39.71
+      P002 2026-03-31          39             36.428571              30.000000                       36.43
+      P003 2026-03-31          31             30.857143              25.433333                       30.86
+      P001 2026-03-31          32             25.142857              21.066667                       25.14
+      P011 2026-03-31          21             20.857143              18.633333                       20.86
+      P018 2026-03-31          21             19.142857              18.133333                       19.14
+      P006 2026-03-31          14             16.142857              13.166667                       16.14
+      P004 2026-03-31          13             11.857143              10.566667                       11.86
+      P005 2026-03-31           8             11.714286              10.633333                       11.71
+      P009 2026-03-31           8              9.571429               9.000000                        9.57
+
+Business Insights
+-----------------
+- Critical revenue-driving products are P002, P001, P009, P006, P011; protecting availability for these items should be the highest operational priority.
+- Urgent replenishment attention is needed for P002, P017, P003, P011, P001, where low inventory and elevated short-term demand create the strongest stockout risk.
+- 4 products behave like slow-moving or near-dead stock, suggesting a need for markdowns, bundling, or procurement reduction.
+- 4 products are currently overstocked, which ties up working capital and increases holding cost exposure.
+- Products with the highest stockout-risk percentage include P002, P017, P003; these should be monitored with tighter reorder triggers and shorter review cycles.
+
+Recommendations
+---------------
+- Adopt demand-based replenishment using the 7-day moving average forecast for short-cycle ordering decisions.
+- Increase reorder points for high-revenue, high-velocity products with repeated stockout exposure.
+- Reduce purchase frequency or transfer stock for overstocked and slow-moving items to prevent excess holding costs.
+- Segment products into fast-moving, stable, and slow-moving classes so service levels and safety stock rules can be tailored.
+- Review supplier lead times and set exception alerts when stockout risk exceeds 80% for any product.
+- Launch a liquidation plan for dead stock through discounts, bundles, or cross-warehouse redistribution.
+- Protect the highest-revenue products with stricter service-level targets and more frequent inventory reviews.

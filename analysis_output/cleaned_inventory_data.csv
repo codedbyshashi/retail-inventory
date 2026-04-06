@@ -1,0 +1,13 @@
+Product_ID,Stock_Level,Reorder_Point,Warehouse_Location
+P001,35,40,Warehouse_A
+P002,28,20,Warehouse_B
+P003,50,15,Warehouse_A
+P004,18,25,Warehouse_C
+P005,65,10,Warehouse_B
+P006,22,30,Warehouse_A
+P007,14,18,Warehouse_C
+P008,40,22,Warehouse_B
+P009,55,12,Warehouse_C
+P010,16,24,Warehouse_A
+P011,70,15,Warehouse_B
+P012,8,12,Warehouse_C

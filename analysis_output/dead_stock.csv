@@ -1,0 +1,5 @@
+Product_ID,Stock_Level,Reorder_Point,Warehouse_Location,Inventory_Records,Total_Units_Sold,Total_Revenue,Avg_Daily_Units_Sold,Peak_Daily_Units_Sold,Sales_Transactions,MA_7_Demand_Forecast,MA_30_Demand_Forecast,First_Sale_Date,Last_Sale_Date,Inventory_Gap,Needs_Restocking,Overstocked,Estimated_Days_of_Stock,Stockout_Risk_Percentage,Revenue_Contribution_Percentage,Inventory_Turnover_Ratio
+P013,65,19,North_Hub,60,657,473347.5,3.60989010989011,10,182,2.857142857142857,3.066666666666667,2025-10-01,2026-03-31,46,False,True,18.01,30.77,3.61,10.11
+P015,60,13,East_Center,60,346,179480.0,1.901098901098901,9,182,1.4285714285714286,1.6,2025-10-01,2026-03-31,47,False,True,31.56,16.67,1.37,5.77
+P016,39,21,East_Center,59,994,393765.6,5.461538461538462,14,182,5.285714285714286,5.166666666666667,2025-10-01,2026-03-31,18,False,True,7.14,94.87,3.0,25.49
+P014,32,16,South_Depot,61,536,166518.4,2.9450549450549453,9,182,2.7142857142857144,3.1666666666666665,2025-10-01,2026-03-31,16,False,True,10.87,59.38,1.27,16.75

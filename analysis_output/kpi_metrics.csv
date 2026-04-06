@@ -1,0 +1,7 @@
+KPI,Value,Interpretation
+Inventory Turnover Ratio,30.57,Average units sold per unit of stock held
+Stockout Rate (%),0.0,Share of products at or below reorder point
+Overstock Percentage (%),22.22,Share of products carrying excess stock
+High Stockout Risk Share (%),77.78,Products with near-term stockout risk above 80%
+Total Revenue,13105142.8,Aggregate revenue from the sales dataset
+Total Units Sold,39212.0,Aggregate units sold across all products
